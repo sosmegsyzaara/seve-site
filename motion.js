@@ -7,8 +7,8 @@
   // 1) Défilement doux : réactif, mais avec une petite glisse à l'arrêt
   if (window.Lenis) {
     const lenis = new Lenis({
-      lerp: 0.14,               // plus grand = plus vif (0.075 avant)
-      wheelMultiplier: 1.15
+      lerp: 0.22,               // plus grand = plus vif / plus de contrôle
+      wheelMultiplier: 1
     });
     document.documentElement.style.scrollBehavior = 'auto';
     function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
@@ -25,7 +25,7 @@
       if (!target) return;
       e.preventDefault();
       const dist = Math.abs(target.getBoundingClientRect().top);
-      const duration = Math.min(3.2, Math.max(1.4, 1.1 + dist / 3500));
+      const duration = Math.min(2.1, Math.max(0.9, 0.8 + dist / 5000));
       lenis.scrollTo(target, { duration, easing: easeInOutCubic });
       history.replaceState(null, '', a.getAttribute('href'));
     });
