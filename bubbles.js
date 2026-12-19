@@ -13,10 +13,10 @@
       bubbles: [[853, 1032, 134], [357, 438, 139], [1450, 697, 102], [1092, 1474, 73], [3423, 1952, 71], [201, 1246, 71]],
       mask: 'images/page-05-bubble-mask.png'
     },
-    typo: {          // bulles fixes de la page 14 : éclatent au clic puis réapparaissent
-      W: 3840, H: 2160, static: true,
-      fill: '#eff2df', fillOpacity: 0.88, stroke: '#a5e3c4', shine: '#ffffff',
-      bubbles: [[1749, 476, 114], [3380, 725, 122], [2420, 1507, 97], [168, 171, 69], [2314, 842, 53], [524, 1353, 51], [428, 720, 51], [1784, 1169, 38]]
+    typo: {          // page 14 (Typographie) : les bulles montent doucement en ondulant, comme sur la couverture
+      W: 3840, H: 2160, spawnY: null,
+      fill: '#eff2df', fillOpacity: 0.8, stroke: '#a5e3c4', shine: '#ffffff',
+      bubbles: [[1749, 476, 114], [3380, 725, 122], [2420, 1507, 97], [168, 171, 69], [2314, 842, 53], [524, 1353, 51], [428, 720, 51], [1784, 1169, 38], [900, 2350, 60], [2900, 2500, 85], [3600, 2700, 50]]
     },
     illustration: {          // bulles fixes de la page 17 : éclatent au clic puis réapparaissent
       W: 3840, H: 2160, static: true,
