@@ -9,9 +9,9 @@
   // et rotation supplémentaire au départ
   const THROWS = {
     ardoise: { dx: -0.42, dy: 0.38, rot: -26, delay: 0 },
-    menthe:  { dx: -0.12, dy: 0.62, rot: 20,  delay: 170 },
-    creme:   { dx: 0.22,  dy: -0.55, rot: -18, delay: 340 },
-    corail:  { dx: 0.44,  dy: 0.40, rot: 28,  delay: 520 }
+    menthe:  { dx: -0.12, dy: 0.62, rot: 20,  delay: 260 },
+    creme:   { dx: 0.22,  dy: -0.55, rot: -18, delay: 780 },
+    corail:  { dx: 0.44,  dy: 0.40, rot: 28,  delay: 780 }
   };
 
   const cards = [...section.querySelectorAll('.card')];
@@ -33,7 +33,7 @@
           filter: 'drop-shadow(0 6px 8px rgba(20,40,50,.15))', offset: 0.82 },
         { transform: 'none', opacity: 1, filter: 'drop-shadow(0 0 0 rgba(20,40,50,0))', offset: 1 }
       ], {
-        duration: 1400, delay: t.delay,
+        duration: 2100, delay: t.delay,
         easing: 'cubic-bezier(.22,.75,.28,1)', fill: 'backwards'
       });
     }
