@@ -14,6 +14,7 @@
     function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
     window.__lenis = lenis;
+    lenis.scrollTo(0, { immediate: true, force: true });
 
     // Liens vers une section (menu, table des matières, retour en haut) :
     // départ et arrivée en douceur, durée selon la distance à parcourir
@@ -27,7 +28,6 @@
       const dist = Math.abs(target.getBoundingClientRect().top);
       const duration = Math.min(2.1, Math.max(0.9, 0.8 + dist / 5000));
       lenis.scrollTo(target, { duration, easing: easeInOutCubic });
-      history.replaceState(null, '', a.getAttribute('href'));
     });
   }
 
