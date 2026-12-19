@@ -46,7 +46,11 @@
     h.setAttribute('cy', -R * 0.48);
     h.setAttribute('r', R * 0.15);
     h.setAttribute('fill', s.shine);
-    g.append(c, h);
+    const hit = document.createElementNS(NS, 'circle');   // zone de clic invisible, plus grande
+    hit.setAttribute('r', R * 1.3);
+    hit.setAttribute('fill', 'transparent');
+    hit.classList.add('bubble-hit');
+    g.append(c, h, hit);
     g.classList.add('bubble');
     svg.appendChild(g);
     return {
@@ -83,8 +87,18 @@
 
     // Un clic (ou un toucher) fait éclater la bulle
     const POP = 0.38;   // durée de l'éclatement (s)
+    let popLoop = false;
+    function popTick(now) {          // fait avancer l'éclatement même si l'animation est en pause
+      if (running) { popLoop = false; return; }
+      const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000);
+      last = now; t += dt;
+      for (const b of list) if (b.popDone) finishPop(b);
+      draw();
+      if (list.some(b => b.pop != null)) requestAnimationFrame(popTick); else popLoop = false;
+    }
     function pop(b) {
-      if (b.pop != null || !running) return;
+      if (b.pop != null) return;
+      if (!running && !popLoop) { popLoop = true; last = null; requestAnimationFrame(popTick); }
       b.pop = t;
       b.drops = [];
       const n = 7;
@@ -98,7 +112,14 @@
     }
     for (const b of list) {
       b.g.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pop(b); });
+      b.g.addEventListener('click', (e) => { e.stopPropagation(); pop(b); });   // secours
     }
+    // zone de clic : au moins ~24 px à l'écran, même quand la page est affichée petite
+    function sizeHits() {
+      const k = s.W / Math.max(1, svg.getBoundingClientRect().width);
+      for (const b of list) b.g.querySelector('.bubble-hit').setAttribute('r', Math.max(b.R * 1.3, 24 * k));
+    }
+    sizeHits(); window.addEventListener('resize', sizeHits);
 
     function draw() {
       for (const b of list) {
@@ -134,18 +155,22 @@
       }
     }
 
+    function finishPop(b) {
+      b.drops.forEach(d => d.el.remove());
+      b.drops = null; b.pop = null; b.popDone = false;
+      b.g.children[0].removeAttribute('opacity'); b.g.children[1].removeAttribute('opacity');
+      if (reduce) { b.g.setAttribute('visibility', 'hidden'); setTimeout(() => b.g.removeAttribute('visibility'), 4000); }
+      else respawn(b, s);
+    }
+
     function frame(now) {
       if (!running) return;
       const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now; t += dt;
       for (const b of list) {
         if (b.pop == null) b.y -= b.v * dt;
-        if (b.popDone) {
-          b.drops.forEach(d => d.el.remove());
-          b.drops = null; b.pop = null; b.popDone = false;
-          b.g.children[0].removeAttribute('opacity'); b.g.children[1].removeAttribute('opacity');
-          respawn(b, s);
-        } else if (b.pop == null && (b.y < -b.R - (s.ext || 0) || b.popped)) { b.popped = false; respawn(b, s); }
+        if (b.popDone) finishPop(b);
+        else if (b.pop == null && (b.y < -b.R - (s.ext || 0) || b.popped)) { b.popped = false; respawn(b, s); }
       }
       draw();
       requestAnimationFrame(frame);
