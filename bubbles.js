@@ -47,7 +47,7 @@
     svg.appendChild(g);
     return {
       g, R, baseX: x, y,
-      v: 38 + R * 0.22 + rand(-8, 8),            // vitesse de montée (px/s)
+      v: 24 + R * 0.14 + rand(-5, 5),            // vitesse de montée (px/s)
       a1: rand(18, 45), f1: rand(0.18, 0.32), p1: rand(0, 6.28),
       a2: rand(6, 16),  f2: rand(0.5, 0.9),   p2: rand(0, 6.28)
     };
