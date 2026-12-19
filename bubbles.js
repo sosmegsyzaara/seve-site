@@ -47,9 +47,10 @@
     h.setAttribute('r', R * 0.15);
     h.setAttribute('fill', s.shine);
     g.append(c, h);
+    g.classList.add('bubble');
     svg.appendChild(g);
     return {
-      g, R, baseX: x, y,
+      g, R, baseX: x, y, pop: null, drops: null,
       v: 24 + R * 0.14 + rand(-5, 5),            // vitesse de montée (px/s)
       a1: rand(18, 45), f1: rand(0.18, 0.32), p1: rand(0, 6.28),
       a2: rand(6, 16),  f2: rand(0.5, 0.9),   p2: rand(0, 6.28)
@@ -80,6 +81,25 @@
     const list = s.bubbles.map(([x, y, R]) => makeBubble(svg, s, x, y, R));
     let t = 0, last = null, running = false;
 
+    // Un clic (ou un toucher) fait éclater la bulle
+    const POP = 0.38;   // durée de l'éclatement (s)
+    function pop(b) {
+      if (b.pop != null || !running) return;
+      b.pop = t;
+      b.drops = [];
+      const n = 7;
+      for (let i = 0; i < n; i++) {
+        const d = document.createElementNS(NS, 'circle');
+        d.setAttribute('fill', s.stroke);
+        b.g.appendChild(d);
+        const ang = (i / n) * Math.PI * 2 + rand(-0.3, 0.3);
+        b.drops.push({ el: d, ang, dist: b.R * rand(1.1, 1.5), r: b.R * rand(0.06, 0.1) });
+      }
+    }
+    for (const b of list) {
+      b.g.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pop(b); });
+    }
+
     function draw() {
       for (const b of list) {
         const x = b.baseX + b.a1 * Math.sin(b.f1 * t * 6.283 + b.p1)
@@ -95,6 +115,20 @@
         } else {
           fade = Math.min(1, Math.max(0, (b.y + b.R) / (s.H * 0.14)));
         }
+        if (b.pop != null) {
+          const p = Math.min(1, (t - b.pop) / POP);
+          const e = 1 - Math.pow(1 - p, 3);
+          scale *= 1 + 0.35 * e;                      // la bulle gonfle…
+          b.g.children[0].setAttribute('opacity', (1 - p * 1.6).toFixed(3));   // …et disparaît
+          b.g.children[1].setAttribute('opacity', (1 - p * 2).toFixed(3));
+          for (const d of b.drops) {                  // petites gouttelettes projetées
+            d.el.setAttribute('cx', (Math.cos(d.ang) * d.dist * (0.75 + 0.5 * e)).toFixed(1));
+            d.el.setAttribute('cy', (Math.sin(d.ang) * d.dist * (0.75 + 0.5 * e) + 40 * p * p).toFixed(1));
+            d.el.setAttribute('r', (d.r * (1 - p * 0.6)).toFixed(1));
+            d.el.setAttribute('opacity', (1 - p).toFixed(3));
+          }
+          if (p >= 1) b.popDone = true;
+        }
         b.g.setAttribute('transform', `translate(${x.toFixed(1)} ${b.y.toFixed(1)}) scale(${scale.toFixed(3)})`);
         b.g.setAttribute('opacity', fade.toFixed(3));
       }
@@ -105,8 +139,13 @@
       const dt = last == null ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now; t += dt;
       for (const b of list) {
-        b.y -= b.v * dt;
-        if (b.y < -b.R - (s.ext || 0) || b.popped) { b.popped = false; respawn(b, s); }
+        if (b.pop == null) b.y -= b.v * dt;
+        if (b.popDone) {
+          b.drops.forEach(d => d.el.remove());
+          b.drops = null; b.pop = null; b.popDone = false;
+          b.g.children[0].removeAttribute('opacity'); b.g.children[1].removeAttribute('opacity');
+          respawn(b, s);
+        } else if (b.pop == null && (b.y < -b.R - (s.ext || 0) || b.popped)) { b.popped = false; respawn(b, s); }
       }
       draw();
       requestAnimationFrame(frame);

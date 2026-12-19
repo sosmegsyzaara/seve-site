@@ -175,3 +175,7 @@ main { max-width: 1920px; margin: 0 auto; }
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
+
+/* Bulles cliquables : un clic les fait éclater */
+.bubbles-layer .bubble { pointer-events: auto; cursor: pointer; }
+.waves-layer { pointer-events: auto; }   /* les bulles cachées derrière les vagues ne se cliquent pas */
