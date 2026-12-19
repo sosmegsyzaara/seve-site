@@ -2,6 +2,27 @@
    Les coordonnées sont en pixels de l'image source (3840 px de large). */
 (function () {
   const SCENES = {
+    apropos: {          // bulles fixes de la page 4 : éclatent au clic puis réapparaissent
+      W: 3840, H: 2160, static: true,
+      fill: '#eff2df', fillOpacity: 0.88, stroke: '#a5e3c4', shine: '#ffffff',
+      bubbles: [[3302, 1278, 134], [3338, 550, 139], [2187, 1659, 111], [267, 1883, 78], [2702, 816, 68]]
+    },
+    mission: {          // bulles fixes de la page 5 : éclatent au clic puis réapparaissent
+      W: 3840, H: 2160, static: true,
+      fill: '#477177', fillOpacity: 0.85, stroke: '#7db4a5', shine: '#e0e0d4',
+      bubbles: [[853, 1032, 134], [357, 438, 139], [1450, 697, 102], [1092, 1474, 73], [3423, 1952, 71], [201, 1246, 71]],
+      mask: 'images/page-05-bubble-mask.png'
+    },
+    typo: {          // bulles fixes de la page 14 : éclatent au clic puis réapparaissent
+      W: 3840, H: 2160, static: true,
+      fill: '#eff2df', fillOpacity: 0.88, stroke: '#a5e3c4', shine: '#ffffff',
+      bubbles: [[1749, 476, 114], [3380, 725, 122], [2420, 1507, 97], [168, 171, 69], [2314, 842, 53], [524, 1353, 51], [428, 720, 51], [1784, 1169, 38]]
+    },
+    illustration: {          // bulles fixes de la page 17 : éclatent au clic puis réapparaissent
+      W: 3840, H: 2160, static: true,
+      fill: '#477177', fillOpacity: 0.85, stroke: '#7db4a5', shine: '#e0e0d4',
+      bubbles: [[1286, 714, 225], [1026, 1677, 179], [812, 1097, 159], [1225, 1289, 98], [403, 859, 118], [748, 422, 105], [487, 1379, 85]]
+    },
     couverture: {
       W: 3840, H: 2160,
       fill: '#eff2df', fillOpacity: 0.88, stroke: '#a5e3c4', shine: '#ffffff',
@@ -83,6 +104,9 @@
     section.insertBefore(svg, waves || section.children[1] || null);
 
     const list = s.bubbles.map(([x, y, R]) => makeBubble(svg, s, x, y, R));
+    if (s.static) list.forEach(b => { b.a1 = 0; b.a2 = 0; b.v = 0; });
+    if (s.mask) { svg.style.webkitMaskImage = svg.style.maskImage = `url("${s.mask}")`;
+                  svg.style.webkitMaskSize = svg.style.maskSize = '100% 100%'; }
     let t = 0, last = null, running = false;
 
     // Un clic (ou un toucher) fait éclater la bulle
@@ -133,6 +157,9 @@
           fade = Math.min(1, Math.max(0, d / 70));
           scale = 1 + (1 - fade) * 0.18;        // petit « pop » en éclatant
           b.popped = d <= 0;
+        } else if (s.static) {
+          fade = b.grow != null ? b.grow : 1;
+          if (b.grow != null) scale = 0.4 + 0.6 * b.grow;
         } else {
           fade = Math.min(1, Math.max(0, (b.y + b.R) / (s.H * 0.14)));
         }
@@ -159,7 +186,18 @@
       b.drops.forEach(d => d.el.remove());
       b.drops = null; b.pop = null; b.popDone = false;
       b.g.children[0].removeAttribute('opacity'); b.g.children[1].removeAttribute('opacity');
-      if (reduce) { b.g.setAttribute('visibility', 'hidden'); setTimeout(() => b.g.removeAttribute('visibility'), 4000); }
+      if (s.static || reduce) {
+        b.g.setAttribute('visibility', 'hidden');
+        setTimeout(() => {
+          b.grow = 0; b.g.removeAttribute('visibility');
+          const t0 = performance.now();
+          (function g(now) {
+            const p = Math.min(1, (now - t0) / 700);
+            b.grow = 1 - Math.pow(1 - p, 3); draw();
+            if (p < 1) requestAnimationFrame(g); else { b.grow = null; draw(); }
+          })(t0);
+        }, 3500);
+      }
       else respawn(b, s);
     }
 
@@ -177,7 +215,7 @@
     }
 
     draw();
-    if (reduce) return;
+    if (reduce || s.static) return;
 
     // n'anime que lorsque la page est visible à l'écran
     new IntersectionObserver(([e]) => {
