@@ -156,3 +156,14 @@ main { max-width: 1920px; margin: 0 auto; }
   will-change: transform;
 }
 .page.cards-waiting .card { opacity: 0; }
+
+/* Arrivée douce des pages */
+main .page { overflow: hidden; }
+.page-inner { position: relative; }
+.page.reveal .page-inner {
+  transform: translateY(3%) scale(1.06);
+  transform-origin: 50% 35%;
+  transition: transform 1.6s cubic-bezier(.16, 1, .3, 1);
+  will-change: transform;
+}
+.page.reveal.in-view .page-inner { transform: none; }
