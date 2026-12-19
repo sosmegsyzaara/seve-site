@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Madimi+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -79,8 +79,12 @@
     <section id="couleurs" class="page">
       <img src="images/page-11.webp?v=2" srcset="images/page-11-1920.webp?v=2 1920w, images/page-11.webp?v=2 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2160" alt="03 Palette de couleurs" loading="lazy">
     </section>
-    <section class="page">
-      <img src="images/page-12.webp?v=2" srcset="images/page-12-1920.webp?v=2 1920w, images/page-12.webp?v=2 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2160" alt="Couleurs principales : Bleu ardoise #395664 et Vert menthe pastel #b2e2c9. Couleurs secondaires : Crème d'avoine #fef7e6 et Corail abricot #fa8a64." loading="lazy">
+    <section id="palette" class="page" data-cards>
+      <img src="images/page-12-bg.webp?v=1" srcset="images/page-12-bg-1920.webp?v=1 1920w, images/page-12-bg.webp?v=1 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2160" alt="Couleurs principales : Bleu ardoise #395664 et Vert menthe pastel #b2e2c9. Couleurs secondaires : Crème d'avoine #fef7e6 et Corail abricot #fa8a64." loading="lazy">
+      <img class="card" data-card="ardoise" src="images/card-ardoise.webp?v=1" style="left:7.474%;top:21.9444%;width:23.099%" width="887" height="1060" alt="">
+      <img class="card" data-card="menthe" src="images/card-menthe.webp?v=1" style="left:28.5156%;top:39.7222%;width:23.0208%" width="884" height="1031" alt="">
+      <img class="card" data-card="creme" src="images/card-creme.webp?v=1" style="left:49.0625%;top:12.0833%;width:25.026%" width="961" height="1087" alt="">
+      <img class="card" data-card="corail" src="images/card-corail.webp?v=1" style="left:65.1823%;top:43.0556%;width:26.3542%" width="1012" height="1125" alt="">
     </section>
 
     <section id="typographie" class="page">
@@ -131,6 +135,7 @@
   <a href="#couverture" class="to-top" aria-label="Retour en haut">↑</a>
 
   <script src="bubbles.js?v=2" defer></script>
+  <script src="cards.js?v=1" defer></script>
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('menu');
