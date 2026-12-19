@@ -157,13 +157,16 @@ main { max-width: 1920px; margin: 0 auto; }
 }
 .page.cards-waiting .card { opacity: 0; }
 
-/* Arrivée douce des pages */
-main .page { overflow: hidden; }
-.page-inner { position: relative; }
-.page.reveal .page-inner {
-  transform: translateY(3%) scale(1.06);
-  transform-origin: 50% 35%;
-  transition: transform 1.6s cubic-bezier(.16, 1, .3, 1);
-  will-change: transform;
+/* Pages de chapitre : les mots arrivent en douceur */
+.page .word-layer {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
 }
-.page.reveal.in-view .page-inner { transform: none; }
+.page.words-wait .word-layer {
+  opacity: 0;
+  transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.16, 1, .3, 1);
+}
+.page.words-wait .word-num   { transform: translateY(6%); }
+.page.words-wait .word-title { transform: translateX(4%); transition-delay: .22s; }
+.page.words-wait.words-in .word-layer { opacity: 1; transform: none; }

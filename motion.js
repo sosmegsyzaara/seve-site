@@ -31,22 +31,16 @@
     });
   }
 
-  // 2) Arrivée douce de chaque page
-  const pages = [...document.querySelectorAll('main .page')];
+  // 2) Pages de chapitre : seuls les mots arrivent en douceur (les pages ne bougent pas)
   const vh = window.innerHeight;
-  for (const page of pages) {
-    const inner = document.createElement('div');
-    inner.className = 'page-inner';
-    while (page.firstChild) inner.appendChild(page.firstChild);
-    page.appendChild(inner);
-    // les pages déjà visibles au chargement ne s'animent pas
-    if (page.getBoundingClientRect().top < vh * 0.9) continue;
-    page.classList.add('reveal');
-  }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.classList.add('words-in'); io.unobserve(e.target); }
     }
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-  document.querySelectorAll('.page.reveal').forEach(p => io.observe(p));
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+  document.querySelectorAll('.page[data-words]').forEach(p => {
+    if (p.getBoundingClientRect().top < vh * 0.8) return;   // déjà visible au chargement
+    p.classList.add('words-wait');
+    io.observe(p);
+  });
 })();
