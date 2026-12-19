@@ -31,16 +31,4 @@
     });
   }
 
-  // 2) Pages de chapitre : seuls les mots arrivent en douceur (les pages ne bougent pas)
-  const vh = window.innerHeight;
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add('words-in'); io.unobserve(e.target); }
-    }
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
-  document.querySelectorAll('.page[data-words]').forEach(p => {
-    if (p.getBoundingClientRect().top < vh * 0.8) return;   // déjà visible au chargement
-    p.classList.add('words-wait');
-    io.observe(p);
-  });
 })();
