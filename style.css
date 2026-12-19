@@ -166,3 +166,12 @@ main { max-width: 1920px; margin: 0 auto; }
   width: auto;
   display: block;
 }
+
+/* Bulles de la table des matières : elles remontent dans la mer bleue de la couverture */
+.page[data-bubbles="table"] { overflow: visible; z-index: 1; }
+.bubbles-layer.bubbles-extended {
+  -webkit-mask-image: url("images/page-02-bubble-mask.png");
+  mask-image: url("images/page-02-bubble-mask.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}

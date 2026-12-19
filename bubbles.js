@@ -18,6 +18,9 @@
       W: 3840, H: 2040,
       fill: '#477177', fillOpacity: 0.85, stroke: '#7db4a5', shine: '#e0e0d4',
       spawnY: null,          // naissent sous le bas de la page
+      // continuent de monter dans la mer bleue de la couverture et éclatent à sa surface
+      ext: 417, step: 16,
+      surface: [-391, -393, -392, -390, -385, -379, -372, -362, -349, -330, -297, -219, -224, -228, -231, -234, -236, -237, -237, -237, -236, -234, -231, -228, -224, -219, -213, -206, -199, -190, -181, -169, -157, -143, -127, -109, -90, -67, -41, -35, -44, -52, -59, -65, -72, -77, -82, -87, -90, -94, -97, -100, -102, -103, -105, -105, -106, -105, -105, -104, -102, -100, -97, -94, -91, -87, -83, -78, -73, -67, -61, -54, -46, -48, -55, -62, -67, -73, -79, -84, -90, -94, -99, -103, -107, -111, -114, -118, -121, -123, -126, -128, -131, -133, -134, -136, -137, -138, -138, -138, -139, -139, -139, -138, -138, -137, -136, -135, -133, -131, -129, -127, -124, -122, -119, -116, -112, -108, -105, -100, -96, -91, -87, -81, -76, -70, -64, -58, -51, -45, -53, -64, -74, -83, -92, -101, -109, -118, -125, -133, -139, -146, -152, -157, -163, -168, -173, -178, -182, -185, -189, -192, -195, -197, -199, -200, -202, -203, -203, -204, -204, -203, -202, -201, -199, -198, -196, -193, -190, -186, -183, -178, -173, -168, -162, -157, -151, -143, -136, -129, -125, -141, -157, -171, -185, -198, -210, -220, -230, -240, -248, -256, -263, -270, -275, -280, -285, -289, -292, -295, -297, -299, -299, -300, -299, -298, -296, -294, -290, -286, -281, -276, -269, -262, -254, -244, -234, -222, -209, -196, -180, -162, -185, -219, -250, -274, -296, -317, -335, -350, -365, -377, -387, -395, -401, -406, -407, -407, -404, -398],
       bubbles: [
         [3038, 310, 110], [524, 414, 79], [3484, 878, 164], [448, 1196, 151],
         [2150, 1436, 87],
@@ -63,7 +66,13 @@
     if (!s) return;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'bubbles-layer');
-    svg.setAttribute('viewBox', `0 0 ${s.W} ${s.H}`);
+    const ext = s.ext || 0;
+    svg.setAttribute('viewBox', `0 ${-ext} ${s.W} ${s.H + ext}`);
+    if (ext) {
+      svg.classList.add('bubbles-extended');
+      svg.style.top = `${-ext / s.H * 100}%`;
+      svg.style.height = `${(s.H + ext) / s.H * 100}%`;
+    }
     svg.setAttribute('aria-hidden', 'true');
     const waves = section.querySelector('.waves-layer');
     section.insertBefore(svg, waves || section.children[1] || null);
@@ -75,8 +84,18 @@
       for (const b of list) {
         const x = b.baseX + b.a1 * Math.sin(b.f1 * t * 6.283 + b.p1)
                           + b.a2 * Math.sin(b.f2 * t * 6.283 + b.p2);
-        const fade = Math.min(1, Math.max(0, (b.y + b.R) / (s.H * 0.14)));
-        b.g.setAttribute('transform', `translate(${x.toFixed(1)} ${b.y.toFixed(1)})`);
+        let fade, scale = 1;
+        if (s.surface) {
+          // distance entre le haut de la bulle et la surface de la vague bleue
+          const i = Math.max(0, Math.min(s.surface.length - 1, Math.round(x / s.step)));
+          const d = (b.y - b.R) - s.surface[i];
+          fade = Math.min(1, Math.max(0, d / 70));
+          scale = 1 + (1 - fade) * 0.18;        // petit « pop » en éclatant
+          b.popped = d <= 0;
+        } else {
+          fade = Math.min(1, Math.max(0, (b.y + b.R) / (s.H * 0.14)));
+        }
+        b.g.setAttribute('transform', `translate(${x.toFixed(1)} ${b.y.toFixed(1)}) scale(${scale.toFixed(3)})`);
         b.g.setAttribute('opacity', fade.toFixed(3));
       }
     }
@@ -87,7 +106,7 @@
       last = now; t += dt;
       for (const b of list) {
         b.y -= b.v * dt;
-        if (b.y < -b.R) respawn(b, s);
+        if (b.y < -b.R - (s.ext || 0) || b.popped) { b.popped = false; respawn(b, s); }
       }
       draw();
       requestAnimationFrame(frame);
