@@ -6,11 +6,10 @@
 
   // 1) Défilement doux
   if (window.Lenis) {
-    const bar = document.querySelector('.topbar');
     const lenis = new Lenis({
       lerp: 0.075,              // plus petit = plus doux
       wheelMultiplier: 0.9,
-      anchors: { offset: -(bar ? bar.offsetHeight : 56), duration: 1.6 }
+      anchors: { duration: 1.6 }   // la marge du menu vient déjà de scroll-padding-top
     });
     document.documentElement.style.scrollBehavior = 'auto';
     function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
