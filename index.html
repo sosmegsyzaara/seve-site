@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Madimi+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -32,12 +32,13 @@
   </header>
 
   <main>
-    <section id="couverture" class="page">
-      <img src="images/page-01.webp?v=2" srcset="images/page-01-1920.webp?v=2 1920w, images/page-01.webp?v=2 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2160" alt="Couverture : logo SÈVE – Savon organique, Cahier de normes graphiques">
+    <section id="couverture" class="page" data-bubbles="couverture">
+      <img src="images/page-01-bg.webp?v=3" srcset="images/page-01-bg-1920.webp?v=3 1920w, images/page-01-bg.webp?v=3 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2160" alt="Couverture : logo SÈVE – Savon organique, Cahier de normes graphiques">
+      <img class="waves-layer" src="images/page-01-waves.webp?v=3" srcset="images/page-01-waves-1920.webp?v=3 1920w, images/page-01-waves.webp?v=3 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="865" alt="">
     </section>
 
-    <section id="table" class="page toc">
-      <img src="images/page-02.webp?v=2" srcset="images/page-02-1920.webp?v=2 1920w, images/page-02.webp?v=2 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2040" alt="Table des matières : 01 Introduction, 02 Logo, 03 Palette de couleurs, 04 Typographie, 05 Éléments graphiques, 06 Imagerie, 07 À faire et à ne pas faire, 08 Application de l'identité visuelle" loading="lazy">
+    <section id="table" class="page toc" data-bubbles="table">
+      <img src="images/page-02-bg.webp?v=3" srcset="images/page-02-bg-1920.webp?v=3 1920w, images/page-02-bg.webp?v=3 3840w" sizes="(max-width: 1920px) 100vw, 1920px" width="3840" height="2040" alt="Table des matières : 01 Introduction, 02 Logo, 03 Palette de couleurs, 04 Typographie, 05 Éléments graphiques, 06 Imagerie, 07 À faire et à ne pas faire, 08 Application de l'identité visuelle" loading="lazy">
       <!-- Zones cliquables de la table des matières (positions en % de l'image) -->
       <a class="hotspot" href="#introduction" style="left:15%;top:26%;width:23%;height:12%" aria-label="Aller à 01 Introduction"></a>
       <a class="hotspot" href="#logo" style="left:42%;top:26%;width:16%;height:12%" aria-label="Aller à 02 Logo"></a>
@@ -129,6 +130,7 @@
 
   <a href="#couverture" class="to-top" aria-label="Retour en haut">↑</a>
 
+  <script src="bubbles.js?v=1" defer></script>
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('menu');
