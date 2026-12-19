@@ -15,6 +15,7 @@
     },
     typo: {          // page 14 (Typographie) : les bulles montent doucement en ondulant, comme sur la couverture
       W: 3840, H: 2160, spawnY: null,
+      ext: 300, autoPopY: -40,   // éclatent toutes seules en franchissant le haut de la page
       fill: '#eff2df', fillOpacity: 0.8, stroke: '#a5e3c4', shine: '#ffffff',
       bubbles: [[1749, 476, 114], [3380, 725, 122], [2420, 1507, 97], [168, 171, 69], [2314, 842, 53], [524, 1353, 51], [428, 720, 51], [1784, 1169, 38], [900, 2350, 60], [2900, 2500, 85], [3600, 2700, 50]]
     },
@@ -169,6 +170,8 @@
         } else if (s.static) {
           fade = b.grow != null ? b.grow : 1;
           if (b.grow != null) scale = 0.4 + 0.6 * b.grow;
+        } else if (s.autoPopY != null) {
+          fade = 1;
         } else {
           fade = Math.min(1, Math.max(0, (b.y + b.R) / (s.H * 0.14)));
         }
@@ -216,6 +219,7 @@
       last = now; t += dt;
       for (const b of list) {
         if (b.pop == null) b.y -= b.v * dt;
+        if (b.pop == null && s.autoPopY != null && b.y - b.R < s.autoPopY) pop(b);
         if (b.popDone) finishPop(b);
         else if (b.pop == null && (b.y < -b.R - (s.ext || 0) || b.popped)) { b.popped = false; respawn(b, s); }
       }

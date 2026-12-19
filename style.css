@@ -169,7 +169,7 @@ main { max-width: 1920px; margin: 0 auto; }
 
 /* Bulles de la table des matières : elles remontent dans la mer bleue de la couverture */
 .page[data-bubbles="table"] { overflow: visible; z-index: 1; }
-.bubbles-layer.bubbles-extended {
+[data-bubbles="table"] .bubbles-layer.bubbles-extended {
   -webkit-mask-image: url("images/page-02-bubble-mask.png");
   mask-image: url("images/page-02-bubble-mask.png");
   -webkit-mask-size: 100% 100%;
@@ -188,3 +188,6 @@ main { max-width: 1920px; margin: 0 auto; }
     cursor: url("images/cursor-bulle-survol.svg?v=1") 20 20, url("images/cursor-bulle-survol.png?v=1") 20 20, pointer;
   }
 }
+
+/* Bulles de la page Typographie : peuvent dépasser un peu au-dessus avant d'éclater */
+.page[data-bubbles="typo"] { overflow: visible; z-index: 1; }
