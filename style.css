@@ -178,7 +178,6 @@ main { max-width: 1920px; margin: 0 auto; }
 
 /* Bulles cliquables : un clic les fait éclater */
 .bubbles-layer .bubble { pointer-events: auto; cursor: pointer; }
-.waves-layer { pointer-events: auto; }   /* les bulles cachées derrière les vagues ne se cliquent pas */
 
 /* Curseur en forme de bulle (souris / trackpad seulement) */
 @media (hover: hover) and (pointer: fine) {
