@@ -3,7 +3,7 @@
   --menthe: #a6e4c9;
   --creme: #fef7e6;
   --corail: #fa8a64;
-  --bar-h: 56px;
+  --bar-h: 76px;
 }
 
 * { box-sizing: border-box; }
@@ -162,7 +162,7 @@ main { max-width: 1920px; margin: 0 auto; }
 
 /* Symbole SÈVE dans la barre du haut */
 .brand-icon {
-  height: 34px;
+  height: 56px;
   width: auto;
   display: block;
 }
