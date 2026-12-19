@@ -10,7 +10,7 @@
   const THROWS = {
     ardoise: { dx: -0.42, dy: 0.38, rot: -26, delay: 0 },
     menthe:  { dx: -0.12, dy: 0.62, rot: 20,  delay: 260 },
-    creme:   { dx: 0.22,  dy: -0.55, rot: -18, delay: 780 },
+    creme:   { dx: 0.22,  dy: -0.55, rot: -18, delay: 520 },
     corail:  { dx: 0.44,  dy: 0.40, rot: 28,  delay: 780 }
   };
 
