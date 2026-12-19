@@ -3,8 +3,11 @@
 (function () {
   const section = document.querySelector('[data-zone]');
   if (!section) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  section.classList.add('zone-wait');
+  // La page arrive déjà « en attente » (classe dans le HTML) : rien ne clignote avant l'animation.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.remove('zone-wait');
+    return;
+  }
   new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting && e.intersectionRatio >= 0.35) section.classList.add('zone-in');
