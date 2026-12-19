@@ -179,3 +179,13 @@ main { max-width: 1920px; margin: 0 auto; }
 /* Bulles cliquables : un clic les fait éclater */
 .bubbles-layer .bubble { pointer-events: auto; cursor: pointer; }
 .waves-layer { pointer-events: auto; }   /* les bulles cachées derrière les vagues ne se cliquent pas */
+
+/* Curseur en forme de bulle (souris / trackpad seulement) */
+@media (hover: hover) and (pointer: fine) {
+  html, body {
+    cursor: url("images/cursor-bulle.svg?v=1") 14 14, url("images/cursor-bulle.png?v=1") 14 14, auto;
+  }
+  a, button, .bubbles-layer .bubble, .hotspot {
+    cursor: url("images/cursor-bulle-survol.svg?v=1") 20 20, url("images/cursor-bulle-survol.png?v=1") 20 20, pointer;
+  }
+}
