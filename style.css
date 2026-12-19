@@ -1,0 +1,129 @@
+:root {
+  --ardoise: #305766;
+  --menthe: #a6e4c9;
+  --creme: #fef7e6;
+  --corail: #fa8a64;
+  --bar-h: 56px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar-h); }
+
+body {
+  margin: 0;
+  background: var(--ardoise);
+  color: var(--creme);
+  font-family: "Madimi One", system-ui, sans-serif;
+}
+
+/* Barre de navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  background: var(--ardoise);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+}
+
+.brand {
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 1.6rem;
+  letter-spacing: .08em;
+}
+
+.menu { display: flex; gap: .25rem; flex-wrap: nowrap; }
+
+.menu a {
+  color: var(--creme);
+  text-decoration: none;
+  font-size: .95rem;
+  padding: .4rem .7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--menthe);
+  color: var(--ardoise);
+  outline: none;
+}
+
+.menu-toggle {
+  display: none;
+  font: inherit;
+  color: var(--ardoise);
+  background: var(--menthe);
+  border: 0;
+  border-radius: 999px;
+  padding: .4rem 1rem;
+  cursor: pointer;
+}
+
+/* Pages du cahier */
+main { max-width: 1920px; margin: 0 auto; }
+
+.page { position: relative; margin: 0; line-height: 0; }
+
+.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Liens cliquables sur la table des matières */
+.hotspot {
+  position: absolute;
+  border-radius: 24px;
+  transition: background .2s;
+}
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(254, 247, 230, .12);
+  outline: 2px solid var(--menthe);
+  outline-offset: 2px;
+}
+
+/* Bouton retour en haut */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--corail);
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+/* Mobile / tablette */
+@media (max-width: 1100px) {
+  .menu-toggle { display: block; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: var(--bar-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: .75rem 1rem 1rem;
+    background: var(--ardoise);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+  }
+  .menu.open { display: flex; }
+  .menu a { font-size: 1.1rem; padding: .6rem .8rem; }
+}
