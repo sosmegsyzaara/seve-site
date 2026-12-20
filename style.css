@@ -234,3 +234,10 @@ main { max-width: 1920px; margin: 0 auto; }
   transition: stroke-dashoffset 1.5s cubic-bezier(.45, 0, .25, 1) 2s;
 }
 
+
+/* une fois dévoilée, la flèche flotte doucement vers le logo */
+.zone-wait.zone-in .z-arrow { animation: zone-float 2.8s ease-in-out 3.6s infinite; }
+@keyframes zone-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(8px, -9px); }
+}
